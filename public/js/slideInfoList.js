@@ -31,7 +31,7 @@ export const slideInfoList = [
     desc: 'Excelente servicio. Me ayudaron a ahorrar tiempo y dinero con recomendaciones precisas y bien pensadas.',
     author: 'Sofía Ramírez',
     location: 'Nueva York, Estados Unidos',
-    imageName: 'estados_unidos.webp',
+    imageName: 'estados_unidos.avif',
     rating: 4,
   },
   {
@@ -59,7 +59,7 @@ export const slideInfoList = [
     desc: 'Muy profesionales y atentos. Siempre estuvieron disponibles para resolver cualquier duda durante el viaje.',
     author: 'Paula Gómez',
     location: 'Santiago de los Caballeros, República Dominicana',
-    imageName: 'santiago_de_los_caballeros.jpg',
+    imageName: 'santiago_de_los_caballeros.webp',
     rating: 4,
   },
   {

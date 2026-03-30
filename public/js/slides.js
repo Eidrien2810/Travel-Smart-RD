@@ -57,7 +57,7 @@ $controls.append($nextBtn)
 $carrousel_article.append($stars)
 $carrousel_article.append($description)
 $carrousel_article.append($testimonial)
-$carrousel_article.append($controls)
+// $carrousel_article.append($controls)
 
 $slide.append($carrousel_article)
 // console.log($slide, $slide.children)

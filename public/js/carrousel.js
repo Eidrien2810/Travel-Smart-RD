@@ -3,15 +3,17 @@ import { $slide } from './slides.js'
 import { slideInfoList } from './slideInfoList.js'
 
 const $carrousel = document.querySelector('#slides')
-console.log($carrousel)
 let folderPath = '../public/img/'
 const slideState = {
-  index: 0,
-  path: `${folderPath}El-nacional.jpg`,
+  current_index: 0,
+  isDragging: false,
+  startPos: 0,
+  currentTranslate: 0,
+  prevTranslate: 0,
+  animationID: 0
 }
 
 function setSlideRating($starParent, rating) {
-  console.log('antes del for', $starParent, $starParent.children, rating)
   $starParent.innerHTML = ''
   for (let i = 0; i < rating; i++) {
     const $starIcon = document.createElement('span')
@@ -19,7 +21,6 @@ function setSlideRating($starParent, rating) {
     $starIcon.textContent = 'star'
     $starParent.append($starIcon)
   }
-  console.log('despues del for', $starParent, $starParent.children)
 }
 
 // Establecer las imagenes iniciales
@@ -34,7 +35,7 @@ document.addEventListener('DOMContentLoaded', (e) => {
     // cambiar la imagen
     const imagePath = folderPath + slide.imageName
     setSlideBackgroundImage($slideCopia, imagePath)
-    console.log(`i = ${i}, imagen: ${imagePath}`)
+
     // cambiar el texto de la descripcion
     const $description = $slideCopia.querySelector('.description')
     $description.textContent = slide.desc
@@ -54,91 +55,100 @@ document.addEventListener('DOMContentLoaded', (e) => {
     $carrousel.append($slideCopia)
   }
 })
-console.log($carrousel.children)
-console.log(slideInfoList, slideInfoList.length)
 
 function setSlideBackgroundImage(slide, urlPath) {
   slide.style.backgroundImage = `linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), url(${urlPath})`
 }
 
-/*
-function setTestimonialText(slide, index){
-  const $description = slide.querySelector('.description')
-  const $testimonial_author = slide.querySelector('.testimonial__author')
-  const $testimonial_position = slide.querySelector('.testimonial__position')
-  $description.innerText = textList[index].desc
-  $testimonial_author.innerText = '— ' + textList[index].author
-  $testimonial_position.innerText = textList[index].position
-}
-function GetNextSlide(){
-  console.log('inice inicial: ' + slideState.index)
-  if (slideState.index + 1 >= imagesList.length){
-    slideState.index = 0
-  } else {
-    slideState.index = slideState.index + 1
+function moveNextSlide(carrousel, index) {
+  if (index < 0) {
+    index = 0
   }
-  let currentIndex = slideState.index
-  console.log('inice cuando se hace click en next: ' + slideState.index)
-  document.querySelector('.prev').style.zIndex = 10
-  document.querySelector('.next').style.zIndex = 20
-  $carrousel.querySelectorAll('.slide').forEach((element, index) => {
-    if (element.classList.contains('active')){
-      element.classList.remove('active')
-      element.classList.add('prev')
-      return
-    } 
-    if (element.classList.contains('next')) {
-      element.classList.remove('next')
-      element.classList.add('active')
-      return
-    }
-    if (element.classList.contains('prev')) {
-      element.classList.remove('prev')
-      element.classList.add('next')
-      setSlideBackgroundImage(element, folderPath + imagesList[currentIndex])
-      return
-    }
-  })
+  index = index % slideInfoList.length
+  slideState.current_index = index
+  console.log(index)
+  carrousel.style.transform = `translateX(${-index * 100}%)`
 }
-function GetPrevSlide(){
-  console.log('inice inicial: ' + slideState.index)
-  if (slideState.index - 1 < 0){
-    slideState.index = imagesList.length - 1
-  } else {
-    slideState.index = slideState.index - 1
-  }
-  let currentIndex = slideState.index;
-  console.log('inice cuando se hace click en prev: ' + slideState.index)
-  document.querySelector('.next').style.zIndex = 10
-  document.querySelector('.prev').style.zIndex = 20
-  $carrousel.querySelectorAll('.slide').forEach((element, index) => {
-    if (element.classList.contains('active')){
-      element.classList.remove('active')
-      element.classList.add('next')
-      return
-    } 
-    if (element.classList.contains('next')) {
-      element.classList.remove('next')
-      element.classList.add('prev')
-      setSlideBackgroundImage(element, folderPath + imagesList[currentIndex])
-      return
-    }
-    if (element.classList.contains('prev')) {
-      element.classList.remove('prev')
-      element.classList.add('active')
-      return
-    }
-  })
+// moveNextSlide($carrousel, 0)
+
+let miliseconds = 4000
+let intervalId = setInterval(() => {
+  let { current_index } = slideState
+  // console.log(current_index)
+  moveNextSlide($carrousel, current_index)
+  current_index++
+  slideState.current_index = current_index
+}, miliseconds)
+
+$carrousel.addEventListener('mouseenter', (e) => {
+  clearInterval(intervalId)
+})
+$carrousel.addEventListener('mouseleave', (e) => {
+  intervalId = setInterval(() => {
+    let { current_index } = slideState
+    moveNextSlide($carrousel, current_index)
+    current_index++
+    slideState.current_index = current_index
+  }, miliseconds)
+})
+
+// cuando la imagen se esta moviendo, el controls debe de estar desabilitado.
+/* 
+1. debe de haber una forma de dragear la diapositiva, 
+
+2. en el caso de que se haga draggeo el setinterval se desactiva. 
+
+3. calcular los limites
+
+4. si esta entre 0-49% se devuelva, sino (50-100%) que siga
+
+*/
+
+const $slidesContainer = document.querySelector('#slides');
+
+$slidesContainer.addEventListener('pointerdown', dragStart);
+$slidesContainer.addEventListener('pointermove', dragMove);
+$slidesContainer.addEventListener('pointerup', dragEnd);
+$slidesContainer.addEventListener('pointerleave', dragEnd);
+
+function dragStart(e) {
+  slideState.isDragging = true;
+  slideState.startPos = e.clientX; // Guarda dónde empezó el clic
+  
+  // Detenemos el intervalo automático y la transición de CSS para que el drag sea instantáneo
+  clearInterval(intervalId);
+  $slidesContainer.style.transition = 'none';
+  
+  // Evita comportamientos por defecto como arrastrar la imagen
+  e.preventDefault();
 }
 
-const $controls = document.querySelector('.controls');
+function dragMove(e) {
+  if (!slideState.isDragging) return;
+  
+  const currentPosition = e.clientX;
+  const diff = currentPosition - slideState.startPos;
+  
+  // Calculamos el desplazamiento actual basándonos en el índice
+  const move = (-slideState.current_index * $slidesContainer.offsetWidth) + diff;
+  $slidesContainer.style.transform = `translateX(${move}px)`;
+}
 
-document.addEventListener('click', (e) => {
-  if(e.target.id == "next"){
-    GetNextSlide()
-  }
-  if(e.target.id == "prev"){
-    GetPrevSlide()
-  }
-}) */
-// setInterval(() => GetNextSlide(), 4000)
+function dragEnd() {
+  if (!slideState.isDragging) return;
+  slideState.isDragging = false;
+  
+  // Calculamos cuántos píxeles se movió
+  const movedBy = (slideState.current_index * -100) - (parseInt($slidesContainer.style.transform.replace('translateX(', '')) / $slidesContainer.offsetWidth * 100);
+  
+  // Lógica de umbral (Threshold): Si movió más del 20%, cambiamos de slide
+  if (movedBy > 20) moveNextSlide($slidesContainer, slideState.current_index + 1);
+  else if (movedBy < -20) moveNextSlide($slidesContainer, slideState.current_index - 1);
+  else moveNextSlide($slidesContainer, slideState.current_index); // Volver al actual
+  
+  // Reactivamos la transición suave
+  $slidesContainer.style.transition = 'transform 0.5s ease-in-out';
+  
+  // Reiniciamos el autoplay si lo deseas
+  startAutoplay();
+}

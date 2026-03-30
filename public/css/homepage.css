@@ -46,7 +46,7 @@ body {
   /* border: 1px solid black; */
 }
 .icon {
-  max-width: 2.5rem;
+  max-width: 3.5rem;
 }
 .icon + span {
   font-weight: 500;
@@ -113,6 +113,10 @@ font-weight: 600;
   width: 100%;
   height: inherit;
   display: flex;
+  
+  transition: transform 0.5s ease-in-out; 
+  scroll-snap-type: x mandatory;
+
   /* justify-content: stretch; */
   /* border: 1px solid black; */
 
@@ -124,11 +128,13 @@ font-weight: 600;
   width: 100%;
   height: 100%;
   padding: 2rem;
-  flex-shrink: 0;
-  
 
-  /* position: absolute;
-  inset: 0; */
+  scroll-snap-align: start;
+  cursor: grab;
+  touch-action: pan-y; /* Permite scroll vertical pero bloquea el horizontal nativo */
+  user-select: none;   /* Evita seleccionar texto al arrastrar */
+
+  flex-shrink: 0;
 
   display: grid;
   grid-template-columns: 80% 1fr;
@@ -141,12 +147,23 @@ font-weight: 600;
   background-position: center;
   color: white;
   border: 1px solid transparent;
-  transition: transform 0.75s ease-in-out; 
+}
+
+.slide:active {
+  cursor: grabbing;
+}
+
+.slide * {
+  cursor: text;
 }
 
 /* .carrousel__article, .controls,  {
   z-index: 10;
 } */
+
+.stars span {
+  font-size: 1.25rem; 
+}
 .carrousel__article {
   display: flex;
   flex-direction: column;
