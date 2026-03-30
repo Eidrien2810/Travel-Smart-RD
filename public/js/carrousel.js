@@ -1,90 +1,67 @@
-`use strict`
+;`use strict`
+import { $slide } from './slides.js'
+import { slideInfoList } from './slideInfoList.js'
 
 const $carrousel = document.querySelector('#slides')
-let folderPath = "../public/img/"
+console.log($carrousel)
+let folderPath = '../public/img/'
 const slideState = {
   index: 0,
-  path: `${folderPath}El-nacional.jpg`
+  path: `${folderPath}El-nacional.jpg`,
 }
-const imagesList = [
-  "El-nacional.jpg",
-  "Bravo.jpg",
-  "carrefour.jpg",
-  "jumbo.jpg",
-  "la-sirena.jpeg",
-  "ole.webp",
-  "PriceSmart.jpg",
-]
 
-
-const textList = [
-  {
-    desc: 'Gracias a esta empresa descubrí destinos que jamás habría considerado. Todo el itinerario estuvo perfectamente organizado y sin estrés.',
-    author: 'María López',
-    position: 'Diseñadora gráfica'
-  },
-  {
-    desc: 'La atención fue increíble desde el primer contacto. Me recomendaron un viaje a medida que superó todas mis expectativas.',
-    author: 'Carlos Fernández',
-    position: 'Ingeniero civil'
-  },
-  {
-    desc: 'Nunca había viajado con tanta tranquilidad. Cada detalle estaba cuidado y las recomendaciones fueron acertadas al 100%.',
-    author: 'Laura Méndez',
-    position: 'Emprendedora'
-  },
-  {
-    desc: 'El equipo entendió exactamente lo que buscaba. Fue una experiencia única que definitivamente repetiré.',
-    author: 'Andrés Castillo',
-    position: 'Fotógrafo'
-  },
-  {
-    desc: 'Excelente servicio. Me ayudaron a ahorrar tiempo y dinero con recomendaciones precisas y bien pensadas.',
-    author: 'Sofía Ramírez',
-    position: 'Consultora de marketing'
-  },
-  {
-    desc: 'Todo el viaje fue impecable. Desde los vuelos hasta las actividades, todo estaba perfectamente coordinado.',
-    author: 'Javier Torres',
-    position: 'Abogado'
-  },
-  {
-    desc: 'Me encantó la personalización del servicio. Sentí que el viaje fue diseñado exclusivamente para mí.',
-    author: 'Valentina Cruz',
-    position: 'Arquitecta'
-  },
-  {
-    desc: 'Gracias a sus recomendaciones viví experiencias auténticas que no aparecen en las guías tradicionales.',
-    author: 'Diego Herrera',
-    position: 'Chef'
-  },
-  {
-    desc: 'Muy profesionales y atentos. Siempre estuvieron disponibles para resolver cualquier duda durante el viaje.',
-    author: 'Paula Gómez',
-    position: 'Psicóloga'
-  },
-  {
-    desc: 'Una experiencia inolvidable. Recomiendo totalmente este servicio a cualquiera que quiera viajar sin preocupaciones.',
-    author: 'Ricardo Navarro',
-    position: 'Empresario'
+function setSlideRating($starParent, rating) {
+  console.log('antes del for', $starParent, $starParent.children, rating)
+  $starParent.innerHTML = ''
+  for (let i = 0; i < rating; i++) {
+    const $starIcon = document.createElement('span')
+    $starIcon.className = 'material-symbols-outlined'
+    $starIcon.textContent = 'star'
+    $starParent.append($starIcon)
   }
-]
-
-// Establecer las imagenes iniciales 
-document.addEventListener('DOMContentLoaded', (e) => {
-  console.log($carrousel.querySelectorAll('.slide'))
-  $carrousel.querySelectorAll('.slide').forEach(
-    (element, index) => {
-    if (element.className.includes('active')){
-      slideState.index = index
-    }
-    setSlideBackgroundImage(element, folderPath + imagesList[index])
-    setTestimonialText(element, index)
-  })
-})
-function setSlideBackgroundImage(slide, urlPath) {
-  slide.style.backgroundImage = `linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), url(${urlPath})`;
+  console.log('despues del for', $starParent, $starParent.children)
 }
+
+// Establecer las imagenes iniciales
+document.addEventListener('DOMContentLoaded', (e) => {
+  for (let i = 0; i < slideInfoList.length; i++) {
+    const $slideCopia = $slide.cloneNode(true)
+    const slide = slideInfoList[i]
+    // invocar funcion que establece la valoracion en estrellas.
+    const $rating = $slideCopia.querySelector('.stars')
+    setSlideRating($rating, slide.rating)
+
+    // cambiar la imagen
+    const imagePath = folderPath + slide.imageName
+    setSlideBackgroundImage($slideCopia, imagePath)
+    console.log(`i = ${i}, imagen: ${imagePath}`)
+    // cambiar el texto de la descripcion
+    const $description = $slideCopia.querySelector('.description')
+    $description.textContent = slide.desc
+
+    // cambiar el texto de el autor del testimonio
+    const $testimonial_author = $slideCopia.querySelector(
+      '.testimonial__author',
+    )
+    $testimonial_author.textContent = '— ' + slide.author
+
+    // cambiar el texto de la posicion o trabajo del testimonio
+    const $testimonial_position = $slideCopia.querySelector(
+      '.testimonial__position',
+    )
+    $testimonial_position.textContent = slide.location
+
+    $carrousel.append($slideCopia)
+  }
+})
+console.log($carrousel.children)
+console.log(slideInfoList, slideInfoList.length)
+
+function setSlideBackgroundImage(slide, urlPath) {
+  slide.style.backgroundImage = `linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), url(${urlPath})`
+}
+
+/*
 function setTestimonialText(slide, index){
   const $description = slide.querySelector('.description')
   const $testimonial_author = slide.querySelector('.testimonial__author')
@@ -163,5 +140,5 @@ document.addEventListener('click', (e) => {
   if(e.target.id == "prev"){
     GetPrevSlide()
   }
-})
-setInterval(() => GetNextSlide(), 4000)
+}) */
+// setInterval(() => GetNextSlide(), 4000)

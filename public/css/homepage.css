@@ -31,9 +31,12 @@ html {
 body {
   min-height: 100vh;
 }
-.wrapper, #content {
-  min-height: 100vh;
+.wrapper {
   width: 100%;
+  min-height: 100vh;
+  padding: 1rem;
+  /* overflow: hidden; */
+  border: 1px solir crimson;
 }
 .logo {
   display: flex;
@@ -54,13 +57,14 @@ body {
 font-weight: 600;
 }
 #content {
-  padding: 1rem;
+  width: 100%;
+  max-height: calc(100vh - 2rem);
+  /* padding: 1rem; */
   display: grid;
   grid-template-columns: 1fr 2fr;
   grid-template-rows: auto;
   grid-template-areas: "intro carrousel";
   gap: 1rem;
-
 }
 
 .intro {
@@ -81,7 +85,7 @@ font-weight: 600;
   flex-direction: column;
   gap: 1.75rem;
 }
-.intro, .carrousel {
+.intro, .viewport {
   border-radius: 1rem;
 }
 .intro button {
@@ -95,26 +99,36 @@ font-weight: 600;
   cursor: pointer;
   font-family: inherit;
 }
+
+.viewport {
+  width: 100%;
+  /* height: 100vh; */
+  height: calc(100vh - 2rem);
+  overflow: hidden;
+  /* border: 1px solid crimson; */
+  /* border-radius: ; */
+}
+
 .carrousel{
   width: 100%;
-  height: auto;
+  height: inherit;
   display: flex;
-  flex-direction: column;
-  justify-content: stretch;
+  /* justify-content: stretch; */
   /* border: 1px solid black; */
-  overflow: hidden;
 
-  position: relative;
-  z-index: 0;
+  /* position: relative; */
+  /* z-index: 0; */
+  transform: translateX(-100%);
 }
 .slide {
-  padding: 2rem;
   width: 100%;
   height: 100%;
+  padding: 2rem;
+  flex-shrink: 0;
+  
 
-  position: absolute;
-  opacity: 1;
-  z-index: 10;
+  /* position: absolute;
+  inset: 0; */
 
   display: grid;
   grid-template-columns: 80% 1fr;
@@ -129,30 +143,7 @@ font-weight: 600;
   border: 1px solid transparent;
   transition: transform 0.75s ease-in-out; 
 }
-.slide.active{
-  z-index: 20;
-  transform: translateX(0);
-}
-.prev {
-  z-index: 10;
-  /* background-image: 
-    linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), 
-    url(../img/Bravo.jpg); */
-  transform: translateX(-100%);
-}
-.middle {
-  /* z-index: 10; */
-  /* background-image: 
-    linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), 
-    url(../img/El-nacional.jpg); */
-}
-.next {
-  z-index: 10;
-  /* background-image: 
-    linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), 
-    url(../img/carrefour.jpg); */
-  transform: translateX(100%);
-}
+
 /* .carrousel__article, .controls,  {
   z-index: 10;
 } */
