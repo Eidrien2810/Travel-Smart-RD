@@ -27,6 +27,12 @@ function setSlideRating($starParent, rating) {
 document.addEventListener('DOMContentLoaded', (e) => {
   for (let i = 0; i < slideInfoList.length; i++) {
     const $slideCopia = $slide.cloneNode(true)
+    if (i == 0){
+      $slideCopia.classList.add('firstSlide')
+    } 
+    if (i == slideInfoList.length - 1) {
+      $slideCopia.classList.add('lastSlide')
+    }
     const slide = slideInfoList[i]
     // invocar funcion que establece la valoracion en estrellas.
     const $rating = $slideCopia.querySelector('.stars')
@@ -92,6 +98,7 @@ $carrousel.addEventListener('mouseleave', (e) => {
   }, miliseconds)
 })
 
+// moveNextSlide($carrousel, 0)
 // cuando la imagen se esta moviendo, el controls debe de estar desabilitado.
 /* 
 1. debe de haber una forma de dragear la diapositiva, 
@@ -104,12 +111,10 @@ $carrousel.addEventListener('mouseleave', (e) => {
 
 */
 
-const $slidesContainer = document.querySelector('#slides');
-
-$slidesContainer.addEventListener('pointerdown', dragStart);
-$slidesContainer.addEventListener('pointermove', dragMove);
-$slidesContainer.addEventListener('pointerup', dragEnd);
-$slidesContainer.addEventListener('pointerleave', dragEnd);
+$carrousel.addEventListener('pointerdown', dragStart);
+$carrousel.addEventListener('pointermove', dragMove);
+$carrousel.addEventListener('pointerup', dragEnd);
+$carrousel.addEventListener('pointerleave', dragEnd);
 
 function dragStart(e) {
   slideState.isDragging = true;
@@ -117,7 +122,7 @@ function dragStart(e) {
   
   // Detenemos el intervalo automático y la transición de CSS para que el drag sea instantáneo
   clearInterval(intervalId);
-  $slidesContainer.style.transition = 'none';
+  $carrousel.style.transition = 'none';
   
   // Evita comportamientos por defecto como arrastrar la imagen
   e.preventDefault();
@@ -130,8 +135,9 @@ function dragMove(e) {
   const diff = currentPosition - slideState.startPos;
   
   // Calculamos el desplazamiento actual basándonos en el índice
-  const move = (-slideState.current_index * $slidesContainer.offsetWidth) + diff;
-  $slidesContainer.style.transform = `translateX(${move}px)`;
+  const move = (-slideState.current_index * $carrousel.offsetWidth) + diff;
+  $carrousel.style.transform = `translateX(${move}px)`;
+  
 }
 
 function dragEnd() {
@@ -139,16 +145,16 @@ function dragEnd() {
   slideState.isDragging = false;
   
   // Calculamos cuántos píxeles se movió
-  const movedBy = (slideState.current_index * -100) - (parseInt($slidesContainer.style.transform.replace('translateX(', '')) / $slidesContainer.offsetWidth * 100);
+  const movedBy = (slideState.current_index * -100) - (parseInt($carrousel.style.transform.replace('translateX(', '')) / $carrousel.offsetWidth * 100);
   
   // Lógica de umbral (Threshold): Si movió más del 20%, cambiamos de slide
-  if (movedBy > 20) moveNextSlide($slidesContainer, slideState.current_index + 1);
-  else if (movedBy < -20) moveNextSlide($slidesContainer, slideState.current_index - 1);
-  else moveNextSlide($slidesContainer, slideState.current_index); // Volver al actual
+  if (movedBy > 20) moveNextSlide($carrousel, slideState.current_index + 1);
+  else if (movedBy < -20) moveNextSlide($carrousel, slideState.current_index - 1);
+  else moveNextSlide($carrousel, slideState.current_index); // Volver al actual
   
   // Reactivamos la transición suave
-  $slidesContainer.style.transition = 'transform 0.5s ease-in-out';
+  $carrousel.style.transition = 'transform 0.5s ease-in-out';
   
   // Reiniciamos el autoplay si lo deseas
-  startAutoplay();
+  // startAutoplay();
 }

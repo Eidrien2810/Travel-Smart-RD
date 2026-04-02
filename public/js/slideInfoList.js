@@ -38,7 +38,7 @@ export const slideInfoList = [
     desc: 'Todo el viaje fue impecable. Desde los vuelos hasta las actividades, todo estaba perfectamente coordinado.',
     author: 'Javier Torres',
     location: 'Tokio, Japón',
-    imageName: 'japon.jpg',
+    imageName: 'japon.webp',
     rating: 5,
   },
   {

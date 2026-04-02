@@ -1,11 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  
-</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Form</title>
+  </head>
+  <body>
+    <form action="" id="form">
+      <label for="form__input--name">Nombre</label>
+      <input type="text" placeholder="Ingresa tu nombre" required id="form__input--name"/> 
+      <br>
+
+      <label for="form__input--lastname">Apellido</label>
+      <input type="text" placeholder="Ingresa tu apellido" required id="form__input--lastname" /> 
+      <br>
+
+      <label for="form__input--age">Edad</label>
+      <input type="number" required min="18" max="120" id="form__input--age" /> <br>
+
+      <label for="">Pais de origen</label>
+      <select name="" id="form__select--homeCountry" required>
+        <option value="" disabled selected hidden>Selecciona un pais</option>
+      </select>
+      <br>
+
+      <label for="">Pais de destino</label>
+      <select name="" id="form__select--destinationCountry" required>
+        <option value="" disabled selected hidden>Selecciona un pais</option>
+      </select>
+      <br>
+
+      <label for="">Presupuesto</label>
+      <input type="number" name="" id="" min="1" />
+      <br>
+
+      <label for="">Tipo de viaje</label>
+      <select name="" id="" required>
+        <option value="Elegir" disabled selected hidden>Elegir</option>
+        <option value="Turismo">Turismo</option>
+        <option value="Negocios">Negocios</option>
+        <option value="Estudio">Estudio</option>
+        <option value="Familiar">Familiar</option>
+      </select>
+      <br>
+
+      <label for="">Fecha de viaje</label>
+      <input type="date" name="" id="" required />
+      <br>
+
+      <label for="">Ciudad de destino</label>
+      <!-- mapa -->
+
+      <label for="">Ubicacion actual</label>
+      <!-- mapa -->
+
+      <br>
+      <label for="">Preferencia de servicios cercanos</label>
+      <select name="" id="" required>
+        <option value="Elegir" disabled selected hidden>Elegir</option>
+        <option value="supermercado">supermercado</option>
+        <option value="farmacia">farmacia</option>
+        <option value="restaurante">restaurante</option>
+        <option value="banco">banco</option>
+      </select>
+      <br>
+      <button id="form__button">Enviar</button>
+    </form>
+    <script src="../public/js/form.js" type="module"></script>
+  </body>
 </html>

@@ -1,52 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Superfinder</title>
+    <title>Travel Smart RD</title>
     <!-- Fuentes o tipografia -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap"
       rel="stylesheet"
     />
     <!-- Iconos -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_left_alt,arrow_right_alt,star"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
     />
+    <script
+      src="https://kit.fontawesome.com/391123da2f.js"
+      crossorigin="anonymous"
+    ></script>
 
     <!-- Hojas de estilo -->
     <link rel="stylesheet" href="/public/css/homepage.css" />
+    <link rel="stylesheet" href="/public/css/scrollbar.css" />
 
     <!-- favicon -->
-    <link rel="shortcut icon" href="../public/img/logo-negro.png" type="image/x-icon">
+    <link
+      rel="shortcut icon"
+      href="../public/img/logo-negro.png"
+      type="image/x-icon"
+    />
   </head>
   <body>
     <div class="wrapper">
+      <header id="header">
+        <div class="logo">
+          <img class="icon" src="../public/img/logo-blanco.png" alt="" />
+          <span class="logo__span">Travel smart RD</span>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav-items">
+            <li class="current-site">Landing page</li>
+            <a href="./plan.html">
+              <li>Plan</li>
+            </a>
+            <a href="./form.html">
+              <li>Formulario</li>
+            </a>
+          </ul>
+        </nav>
+        <button>Registrate</button>
+        <div class="menu-icons">
+          <span class="material-symbols-outlined menu"> menu </span>
+          <span class="material-symbols-outlined close"> close </span>
+        </div>
+        <!-- En tablet y mobil habilitar el hamburguer menu -->
+      </header>
+      <header class="banner">
+        <nav class="banner__nav">
+          <span class="nav__title">paginas relacionadas</span>
+          <ul class="nav-items--mobile">
+            <li class="current-site--mobile">
+              <span class="material-symbols-outlined"> home </span>
+              Landing page
+            </li>
+            <a href="./plan.html">
+              <li>
+                <span class="material-symbols-outlined"> attach_money </span>
+                Plan
+              </li>
+            </a>
+            <a href="./form.html">
+              <li>
+                <span class="material-symbols-outlined"> assignment </span>
+                Formulario
+              </li>
+            </a>
+          </ul>
+        </nav>
+        <button>Registrate</button>
+      </header>
       <main id="content">
         <section class="intro">
           <header class="intro__header">
-            <div class="logo">
-              <img class="icon" src="../public/img/logo-blanco.png" alt="" />
-              <span>Travel smart RD</span>
-            </div>
-            <h1 id="title">Nos gustaría ayudarte</h1>
+            <h1 id="title">
+              Travel Smart RD <br />
+              Planificación de <br />
+              Viajes con <br />
+              Inteligencia
+            </h1>
           </header>
           <article class="intro__article">
             <p>
-              Somos un servicio de geolocalización de supermercados ubicados en
-              Republica dominicana.
+              Tu asistente inteligente para un viaje planificado con precisión.
+              Conectamos con APIs globales y lógica personalizada para tu
+              perfil.
             </p>
           </article>
-          <a href="./form.html">
-            <button>Continua para descubrir</button>
-          </a>
+          <article class="buttons">
+            <a href="./form.html">
+              <button class="buttons__button buttons__button--continue">
+                Comenzar
+              </button>
+            </a>
+            <button class="buttons__button buttons__button--demo">
+              <span class="material-symbols-outlined"> play_circle </span>
+              Ver demo
+            </button>
+          </article>
         </section>
         <section class="viewport">
           <section class="carrousel" id="slides">
-  <!--           <section class="slide prev">
+            <!--           <section class="slide prev">
               <article class="carrousel__article">
                 <div class="stars">
                   <span class="material-symbols-outlined"> star </span>
@@ -145,8 +211,31 @@
           </section>
         </section>
       </main>
+      <footer id="footer">
+        <div class="footer__description">
+          <span>Travel Smart RD</span>
+          <p>© 2024 Travel Smart RD. Engineered for Precision.</p>
+        </div>
+        <ul>
+          <li>Privacy</li>
+          <li>Terms</li>
+          <li>API Status</li>
+        </ul>
+        <div class="footer__icons">
+          <a href="">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+        </div>
+      </footer>
     </div>
     <script type="module" src="../public/js/carrousel.js"></script>
     <script type="module" src="../public/js/slides.js"></script>
+    <script type="module" src="../public/js/menu.js"></script>
   </body>
 </html>
