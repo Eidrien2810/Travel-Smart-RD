@@ -17,3 +17,11 @@ export function validateNameInput(value, inputName) {
     ok: true
   }
 }
+
+export function validateFormSelects($form){
+  const $selectNodes = Array.from($form.elements).filter(el => el.tagName === 'SELECT')
+
+  $selectNodes.forEach(select => {
+    
+  })
+}
