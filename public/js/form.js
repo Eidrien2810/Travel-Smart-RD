@@ -1,5 +1,9 @@
 import { CONFIG } from '../../config/config.js'
 import { validateNameInput } from './validation.js'
+
+console.log('=== form.js loaded ===')
+console.log('CONFIG:', CONFIG)
+
 const $form = document.querySelector('#form')
 
 const formState = {
@@ -67,12 +71,138 @@ const $inputNombre = document.getElementById('form__input--name')
 const $inputApellido = document.getElementById('form__input--lastname')
 
 document.addEventListener('DOMContentLoaded', (e) => {
+  console.log('=== DOM Content Loaded ===')
+  // Cargar países
   cargarPaises($selectPaisDeOrigen)
   cargarPaises($selectPaisDeDestino)
+  
+  // Obtener referencias a elementos del formulario
+  const $inputAge = document.getElementById('form__input--age')
+  const $inputPresupuesto = document.getElementById('form__input--presupuesto')
+  const $selectTravelType = document.getElementById('form__select--travelType')
+  const $inputTravelDate = document.getElementById('form__input--travelDate')
+  const $selectNearbyServices = document.getElementById('form__select--nearbyServices')
+  const $inputLat = document.getElementById('lat')
+  const $inputLng = document.getElementById('lng')
+  
+  console.log('Age element:', $inputAge ? 'found' : 'NOT FOUND')
+  console.log('Presupuesto element:', $inputPresupuesto ? 'found' : 'NOT FOUND')
+  console.log('Travel Type element:', $selectTravelType ? 'found' : 'NOT FOUND')
+  console.log('Travel Date element:', $inputTravelDate ? 'found' : 'NOT FOUND')
+  console.log('Nearby Services element:', $selectNearbyServices ? 'found' : 'NOT FOUND')
+  
+  // Event listeners específicos para cada campo
+  if ($inputAge) {
+    $inputAge.addEventListener('input', (e) => {
+      console.log('>>> Age input event fired, value:', e.target.value)
+      setFormState({ ...formState, age: parseInt(e.target.value, 10) || 18 })
+      console.log('Age updated:', formState.age)
+    })
+  }
+  
+  if ($inputPresupuesto) {
+    $inputPresupuesto.addEventListener('input', (e) => {
+      console.log('>>> Presupuesto input event fired, value:', e.target.value)
+      setFormState({ ...formState, presupuesto: parseInt(e.target.value, 10) || 0 })
+      console.log('Presupuesto updated:', formState.presupuesto)
+    })
+  }
+  
+  if ($selectTravelType) {
+    $selectTravelType.addEventListener('change', (e) => {
+      console.log('>>> Travel Type change event fired, value:', e.target.value)
+      setFormState({ ...formState, tipoDeViaje: e.target.value })
+      console.log('Travel type updated:', formState.tipoDeViaje)
+    })
+  }
+  
+  if ($inputTravelDate) {
+    $inputTravelDate.addEventListener('input', (e) => {
+      console.log('>>> Travel Date input event fired, value:', e.target.value)
+      setFormState({ ...formState, fechaDeViaje: e.target.value })
+      console.log('Travel date updated:', formState.fechaDeViaje)
+    })
+  }
+  
+  if ($selectNearbyServices) {
+    $selectNearbyServices.addEventListener('change', (e) => {
+      console.log('>>> Nearby Services change event fired, value:', e.target.value)
+      setFormState({ ...formState, serviciosCercanos: e.target.value })
+      console.log('Nearby services updated:', formState.serviciosCercanos)
+    })
+  }
+  
+  console.log('=== All listeners initialized successfully ===')
+  
+  // Monitorear cambios en la ubicación del mapa
+  setInterval(() => {
+    if ($inputLat && $inputLng && $inputLat.value && $inputLng.value) {
+      const location = `${$inputLat.value}, ${$inputLng.value}`
+      if (formState.ubicacionActual !== location) {
+        setFormState({ ...formState, ubicacionActual: location })
+        console.log('Location updated:', formState.ubicacionActual)
+      }
+    }
+  }, 500)
 })
 
 $form.addEventListener('submit', (e) => {
+  console.log('Submit event fired!')
   e.preventDefault()
+  
+  // Validar que todos los campos requeridos estén llenos
+  const allInputs = Array.from($form.elements)
+  const requiredFields = allInputs.filter(el => el.required)
+  
+  console.log('Total required fields:', requiredFields.length)
+  
+  let allFieldsValid = true
+  const emptyFields = []
+  
+  requiredFields.forEach(field => {
+    const fieldName = field.id || field.name || 'unknown'
+    console.log(`Checking ${fieldName}: "${field.value}"`)
+    if (!field.value || field.value.trim() === '') {
+      allFieldsValid = false
+      emptyFields.push(fieldName)
+      field.classList.add('error')
+      console.log(`Field ${fieldName} is empty!`)
+    } else {
+      field.classList.remove('error')
+    }
+  })
+  
+  // Validar nombre y apellido específicamente
+  console.log('Name valid:', validationState.name.isValid)
+  console.log('Lastname valid:', validationState.lastname.isValid)
+  
+  if (!validationState.name.isValid || !validationState.lastname.isValid) {
+    allFieldsValid = false
+    if (!validationState.name.isValid) emptyFields.push('Nombre (validación)')
+    if (!validationState.lastname.isValid) emptyFields.push('Apellido (validación)')
+  }
+  
+  console.log('All fields valid:', allFieldsValid)
+  console.log('Empty fields:', emptyFields)
+  
+  if (allFieldsValid) {
+    console.log('Form is valid! Preparing to redirect...')
+    // Guardar formState en localStorage
+    const dataToSave = {
+      formState,
+      formObjectState
+    }
+    console.log('Data to save:', dataToSave)
+    localStorage.setItem('formData', JSON.stringify(dataToSave))
+    
+    console.log('Data saved to localStorage. Redirecting now...')
+    // Redirigir a results.html
+    window.location.href = '/views/results.html'
+  } else {
+    console.log('Form validation failed')
+    const fieldList = emptyFields.join('\n- ')
+    alert(`Por favor completa estos campos:\n- ${fieldList}`)
+  }
 })
 
 // selects
@@ -123,31 +253,17 @@ async function cargarPaises($select) {
   }
 }
 // establezco un mensaje personalizado a los inputs requeridos que sean invalidos.
-$inputNombre.addEventListener('invalid', function (e) {
-  if (this.validity.valueMissing) {
-    this.setCustomValidity(validationState.name.msg)
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  $inputNombre.addEventListener('invalid', function (e) {
+    if (this.validity.valueMissing) {
+      this.setCustomValidity(validationState.name.msg)
+    }
+  })
+  // Resetea el mensaje para permitir el envío
+  $inputNombre.addEventListener('input', function (e) {
+    this.setCustomValidity('')
+  })
 })
-// Resetea el mensaje para permitir el envío
-$inputNombre.addEventListener('input', function (e) {
-  this.setCustomValidity('')
-})
-
-const $button = document.getElementById('form__button')
-$button.addEventListener('click', (e) => {
-  if (!validationState.name.isValid) {
-    $inputNombre.value = ''
-  }
-
-  if (!validationState.lastname.isValid) {
-    $inputApellido.value = ''
-  }
-})
-// recordar habilitar esto al final y resetear el formulario al aceptar
-/* window.addEventListener('beforeunload', (e) => {
-  e.preventDefault()
-  e.returnValue = ''
-}) */
 
 document.addEventListener('change', (e) => {
   let { value, id, tagName, type } = e.target
@@ -239,6 +355,7 @@ document.addEventListener('change', (e) => {
       console.warn('No hay coordenadas de estado/ciudad disponibles para centrar el mapa')
     }
   }
+
   console.log(formState)
   console.log(formObjectState)
 })

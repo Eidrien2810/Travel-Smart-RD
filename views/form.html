@@ -3,8 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; script-src 'self' 'unsafe-inline' https://kit.fontawesome.com https://unpkg.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https:;" />
     <title>Travel Form</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link
+      rel="shortcut icon"
+      href="/public/img/logo-negro.png"
+      type="image/x-icon"
+    />
   </head>
   <body>
     <form action="" id="form">
@@ -43,11 +49,11 @@
       <br />
 
       <label for="">Presupuesto</label>
-      <input type="number" name="" id="" min="0" required />
+      <input type="number" id="form__input--presupuesto" min="0" required />
       <br />
 
       <label for="">Tipo de viaje</label>
-      <select name="" id="" required>
+      <select id="form__select--travelType" required>
         <option value="" disabled selected hidden>
           Selecciona el tipo de viaje
         </option>
@@ -59,7 +65,7 @@
       <br />
 
       <label for="">Fecha de viaje</label>
-      <input type="date" name="" id="" required />
+      <input type="date" id="form__input--travelDate" required />
       <br />
 
       <label for="">Estado o provincia de destino</label>
@@ -83,12 +89,12 @@
       <div id="map" style="height: 300px; margin-bottom: 10px"></div>
 
       <!-- Inputs para guardar la ubicación -->
-      <input type="hidden" id="lat" name="latitud" required />
-      <input type="hidden" id="lng" name="longitud" required />
+      <input type="hidden" id="lat" name="latitud" />
+      <input type="hidden" id="lng" name="longitud" />
 
       <br />
       <label for="">Preferencia de servicios cercanos</label>
-      <select name="" id="" required>
+      <select id="form__select--nearbyServices" required>
         <option value="" disabled selected hidden>
           Selecciona el servicio cercano
         </option>
@@ -98,10 +104,10 @@
         <option value="banco">banco</option>
       </select>
       <br />
-      <button id="form__button">Enviar</button>
+      <button id="form__button" type="submit">Enviar</button>
     </form>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script type="module" src="../public/js/geolocation.js"></script>
-    <script src="../public/js/form.js" type="module"></script>
+    <script type="module" src="/public/js/geolocation.js"></script>
+    <script src="/public/js/form.js" type="module"></script>
   </body>
 </html>

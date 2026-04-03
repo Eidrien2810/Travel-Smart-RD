@@ -1,0 +1,1083 @@
+Perfecto. Vamos a convertir esta tarea universitaria en algo que **parezca un proyecto serio** y no “un formulario con esperanzas y Bootstrap”.
+La idea es darte una especie de **“problem statement de ingeniería”**, estilo LeetCode / take-home assignment / mini-spec de producto.
+
+No te voy a dar el proyecto hecho. Te voy a dar **la misión**, las reglas, el scope, los endpoints, los entregables, los edge cases y la forma correcta de pensarlo como ingeniero.
+
+---
+
+# 🧩 PROYECTO: **Travel Smart RD**
+
+## **Smart Travel Assistant with External and Custom Web Services**
+
+---
+
+# 1) 📝 Problem Statement
+
+Se requiere desarrollar una **aplicación web** que permita a un usuario ingresar información personal y de viaje para obtener una **asistencia inteligente de planificación**.
+
+La aplicación debe:
+
+1. **Consumir uno o varios Web Services externos**
+   para obtener información relevante del destino del usuario, como:
+
+   * país
+   * clima
+   * moneda
+   * ubicación / mapa
+   * lugares cercanos
+
+2. **Producir un Web Service propio**
+   que procese la información recopilada y genere:
+
+   * perfil del viajero
+   * consejos personalizados
+   * recomendaciones útiles
+   * resumen del viaje
+
+3. Mostrar los resultados de forma clara en una interfaz web.
+
+4. (Opcional pero recomendable) Guardar el historial de consultas del usuario.
+
+---
+
+# 2) 🎯 Goal
+
+Diseñar una solución que demuestre integración entre:
+
+* **Frontend Web**
+* **Consumo de APIs externas**
+* **Backend propio (Web Service REST)**
+* **Lógica de negocio**
+* **Persistencia de datos (opcional)**
+
+---
+
+# 3) 🧠 Core Idea
+
+El usuario llena un formulario con información como:
+
+* nombre
+* apellido
+* edad
+* país de origen
+* país de destino
+* presupuesto
+* tipo de viaje
+* ubicación actual o destino
+
+La aplicación debe responder con información como:
+
+* bandera, idioma y moneda del país destino
+* clima actual
+* conversión del presupuesto
+* consejos de viaje
+* lugares cercanos recomendados
+* un perfil generado por tu propio servicio web
+
+---
+
+# 4) ⚙️ Functional Requirements
+
+---
+
+## ✅ FR-1: Landing Page
+
+La aplicación debe tener una pantalla de bienvenida que explique brevemente el propósito del sistema.
+
+### Debe incluir:
+
+* nombre del proyecto
+* breve descripción
+* botón de “Comenzar”
+
+---
+
+## ✅ FR-2: Travel Form
+
+La aplicación debe permitir al usuario ingresar información de viaje.
+
+### Campos mínimos:
+
+* Nombre
+* Apellido
+* Edad
+* País de origen
+* País de destino
+* Presupuesto
+* Tipo de viaje:
+
+  * Turismo
+  * Negocios
+  * Estudio
+  * Familiar
+
+### Campos opcionales recomendados:
+
+* Fecha de viaje
+* Ciudad destino
+* Ubicación actual
+* Preferencia de servicios cercanos:
+
+  * supermercado
+  * farmacia
+  * restaurante
+  * banco
+
+---
+
+## ✅ FR-3: External Web Service Consumption
+
+La aplicación debe consumir **al menos 2 servicios web externos**.
+
+### Recomendación mínima:
+
+#### API #1: **REST Countries**
+
+Para obtener:
+
+* nombre del país
+* bandera
+* moneda
+* idiomas
+* capital
+
+#### API #2: **OpenWeather**
+
+Para obtener:
+
+* clima actual
+* temperatura
+* descripción del clima
+
+### APIs extra recomendadas:
+
+#### API #3: **Exchange Rate / Frankfurter**
+
+Para:
+
+* conversión de moneda
+
+#### API #4: **OpenStreetMap / Nominatim / Leaflet**
+
+Para:
+
+* ubicación y mapa
+
+#### API #5 (opcional): **Overpass API**
+
+Para:
+
+* lugares cercanos
+
+---
+
+## ✅ FR-4: Custom Web Service Production
+
+La solución debe incluir un **Web Service REST propio**, desarrollado por ti.
+
+### Este servicio NO debe ser solo CRUD.
+
+Debe contener **lógica de negocio real**.
+
+Tu servicio debe ser capaz de:
+
+* analizar los datos del usuario
+* clasificar el tipo de viajero
+* generar recomendaciones
+* devolver un resumen personalizado
+
+---
+
+## ✅ FR-5: Result View
+
+La aplicación debe mostrar los resultados del análisis del viaje.
+
+### Debe incluir:
+
+* información del país destino
+* clima
+* conversión del presupuesto
+* consejos generados
+* perfil del viajero
+* resumen del viaje
+* mapa o lugares sugeridos (si aplica)
+
+---
+
+## ✅ FR-6 (Optional but Strong): History
+
+La aplicación puede almacenar en base de datos:
+
+* datos del viaje
+* fecha de consulta
+* recomendaciones generadas
+
+---
+
+# 5) 🧱 Non-Functional Requirements
+
+---
+
+## 🔹 NFR-1: Simplicidad
+
+La aplicación debe ser simple de usar y navegar.
+
+---
+
+## 🔹 NFR-2: Tiempo de respuesta razonable
+
+Las respuestas de APIs externas y del backend deben mostrarse sin bloquear la interfaz.
+
+---
+
+## 🔹 NFR-3: Validación
+
+El formulario debe validar:
+
+* campos vacíos
+* edad válida
+* presupuesto válido
+* país seleccionado
+
+---
+
+## 🔹 NFR-4: Claridad visual
+
+La interfaz no tiene que ganar un premio de diseño, pero sí debe:
+
+* verse ordenada
+* ser entendible
+* mostrar resultados claramente
+
+Milagros no pedimos.
+
+---
+
+# 6) 🕹️ Input / Output Design
+
+---
+
+# INPUT
+
+```json
+{
+  "nombre": "Jesus",
+  "apellido": "Adrian",
+  "edad": 20,
+  "paisOrigen": "Dominican Republic",
+  "paisDestino": "Spain",
+  "presupuesto": 30000,
+  "tipoViaje": "turismo"
+}
+```
+
+---
+
+# OUTPUT (frontend final visible)
+
+```json
+{
+  "paisDestinoInfo": {
+    "capital": "Madrid",
+    "moneda": "EUR",
+    "idioma": "Spanish"
+  },
+  "clima": {
+    "temperatura": 18,
+    "descripcion": "nublado"
+  },
+  "conversion": {
+    "presupuestoOriginal": 30000,
+    "monedaOrigen": "DOP",
+    "monedaDestino": "EUR",
+    "valorConvertido": 470
+  },
+  "perfilViajero": "Viajero Económico",
+  "consejos": [
+    "Lleva ropa ligera y una chaqueta",
+    "Convierte parte del dinero a EUR",
+    "Busca servicios cerca del centro"
+  ],
+  "resumen": "Viaje recomendado para turismo con presupuesto medio."
+}
+```
+
+---
+
+# 7) 🧩 Required External APIs
+
+Te recomiendo **NO usar 8 APIs** solo porque puedes. Eso es una trampa para novatos.
+Haz **pocas, bien integradas**.
+
+---
+
+## 🔥 API 1: REST Countries
+
+### Use Case:
+
+Obtener información del país destino.
+
+### Ejemplo:
+
+```http
+GET /v3.1/name/spain
+```
+
+### Debes extraer:
+
+* bandera
+* capital
+* moneda
+* idioma
+
+---
+
+## 🔥 API 2: OpenWeather
+
+### Use Case:
+
+Obtener clima actual del destino.
+
+### Ejemplo:
+
+```http
+GET /weather?q=Madrid&appid=API_KEY&units=metric
+```
+
+### Debes extraer:
+
+* temperatura
+* descripción
+* humedad (opcional)
+
+---
+
+## 🔥 API 3: Frankfurter / Exchange Rate
+
+### Use Case:
+
+Convertir el presupuesto del usuario.
+
+### Ejemplo:
+
+```http
+GET /latest?from=DOP&to=EUR
+```
+
+### Debes extraer:
+
+* tasa
+* monto convertido
+
+---
+
+## 🟡 API 4: Leaflet + OpenStreetMap
+
+### Use Case:
+
+Mostrar mapa del destino o ubicación del usuario.
+
+### Debes permitir:
+
+* seleccionar ubicación
+  o
+* mostrar una ciudad destino en mapa
+
+---
+
+# 8) 🛠️ Your Custom Web Service (The Important Part)
+
+Esto es lo que realmente “vende” el proyecto.
+
+Tu servicio propio será una **Travel Recommendation API**.
+
+---
+
+# 9) 📦 Required Endpoints (Tu API propia)
+
+Voy a darte una versión **MVP correcta** y una versión **más pro**.
+
+---
+
+# MVP VERSION (la que debes hacer sí o sí)
+
+---
+
+## Endpoint 1:
+
+# `POST /api/travel/profile`
+
+### Description:
+
+Clasifica al usuario según su presupuesto, edad y tipo de viaje.
+
+---
+
+### Input:
+
+```json
+{
+  "edad": 20,
+  "presupuesto": 30000,
+  "tipoViaje": "turismo"
+}
+```
+
+---
+
+### Output:
+
+```json
+{
+  "perfil": "Viajero Económico",
+  "nivelPresupuesto": "Medio"
+}
+```
+
+---
+
+### Example Rules:
+
+* presupuesto < 15000 → “Presupuesto Bajo”
+* 15000–50000 → “Presupuesto Medio”
+* > 50000 → “Presupuesto Alto”
+
+Y luego:
+
+* turismo + presupuesto medio/bajo → “Viajero Económico”
+* negocios + presupuesto alto → “Viajero Ejecutivo”
+* estudio → “Viajero Académico”
+* familiar → “Viajero Familiar”
+
+---
+
+## Endpoint 2:
+
+# `POST /api/travel/advice`
+
+### Description:
+
+Genera recomendaciones personalizadas usando:
+
+* clima
+* tipo de viaje
+* moneda
+* edad
+
+---
+
+### Input:
+
+```json
+{
+  "edad": 20,
+  "tipoViaje": "turismo",
+  "temperatura": 18,
+  "descripcionClima": "nublado",
+  "monedaDestino": "EUR"
+}
+```
+
+---
+
+### Output:
+
+```json
+{
+  "consejos": [
+    "Lleva una chaqueta ligera",
+    "Convierte parte de tu presupuesto a EUR",
+    "Consulta lugares turísticos y supermercados cercanos"
+  ]
+}
+```
+
+---
+
+## Endpoint 3:
+
+# `POST /api/travel/summary`
+
+### Description:
+
+Genera un resumen final del viaje.
+
+---
+
+### Input:
+
+```json
+{
+  "paisDestino": "Spain",
+  "tipoViaje": "turismo",
+  "perfil": "Viajero Económico",
+  "nivelPresupuesto": "Medio"
+}
+```
+
+---
+
+### Output:
+
+```json
+{
+  "resumen": "El viaje a Spain ha sido clasificado como un viaje turístico con perfil de viajero económico y presupuesto medio."
+}
+```
+
+---
+
+# 10) ⭐ Better Version (si te da tiempo)
+
+Puedes hacer un solo endpoint central:
+
+# `POST /api/travel/analyze`
+
+Que reciba toda la información y devuelva todo junto.
+
+### Input:
+
+```json
+{
+  "nombre": "Jesus",
+  "apellido": "Adrian",
+  "edad": 20,
+  "paisOrigen": "Dominican Republic",
+  "paisDestino": "Spain",
+  "presupuesto": 30000,
+  "tipoViaje": "turismo",
+  "temperatura": 18,
+  "descripcionClima": "nublado",
+  "monedaDestino": "EUR"
+}
+```
+
+### Output:
+
+```json
+{
+  "perfil": "Viajero Económico",
+  "nivelPresupuesto": "Medio",
+  "consejos": [
+    "Lleva una chaqueta ligera",
+    "Convierte parte de tu presupuesto a EUR"
+  ],
+  "resumen": "Viaje turístico recomendado con presupuesto medio."
+}
+```
+
+### Mi consejo honesto:
+
+Haz **este endpoint central** y, si quieres lucirte, además los otros 2 o 3.
+
+Porque:
+
+* más simple de integrar
+* menos puntos de fallo
+* mejor para demo
+
+---
+
+# 11) 🧠 Business Rules (Important)
+
+Tu backend debe tener lógica. No improvises cada regla como si fueras un chamán de JSON.
+
+---
+
+## Regla 1: Nivel de presupuesto
+
+```text
+0 - 14999       => Bajo
+15000 - 50000   => Medio
+50001+          => Alto
+```
+
+---
+
+## Regla 2: Perfil de viajero
+
+```text
+Turismo + presupuesto bajo/medio  => Viajero Económico
+Turismo + presupuesto alto        => Viajero Explorador Premium
+Negocios                          => Viajero Ejecutivo
+Estudio                           => Viajero Académico
+Familiar                          => Viajero Familiar
+```
+
+---
+
+## Regla 3: Consejos según clima
+
+```text
+temperatura < 15   => llevar abrigo
+15 - 28            => ropa ligera / cómoda
+> 28               => ropa fresca / hidratación
+lluvia / nublado   => llevar paraguas o impermeable
+```
+
+---
+
+## Regla 4: Consejos según moneda
+
+```text
+si moneda destino != moneda origen
+=> sugerir conversión
+```
+
+---
+
+## Regla 5: Consejos según edad (opcional)
+
+```text
+edad < 25 + turismo => sugerir exploración y presupuesto controlado
+edad >= 25 + negocios => sugerir organización y transporte
+```
+
+---
+
+# 12) 🗂️ Suggested Project Structure
+
+Si usas **ASP.NET + frontend simple**, haz algo así:
+
+```bash
+TravelSmartRD/
+│
+├── frontend/
+│   ├── index.html
+│   ├── form.html
+│   ├── result.html
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       ├── app.js
+│       ├── api.js
+│       └── map.js
+│
+├── backend/
+│   ├── Controllers/
+│   │   └── TravelController.cs
+│   ├── Models/
+│   │   ├── TravelRequest.cs
+│   │   ├── TravelAdviceResponse.cs
+│   │   └── TravelHistory.cs
+│   ├── Services/
+│   │   ├── TravelAnalysisService.cs
+│   │   ├── WeatherService.cs
+│   │   ├── CountryService.cs
+│   │   └── CurrencyService.cs
+│   ├── Data/
+│   │   └── AppDbContext.cs
+│   └── Program.cs
+│
+└── docs/
+    └── informe.pdf
+```
+
+---
+
+# 13) 🧪 Required User Flow
+
+Tu aplicación debe soportar este flujo:
+
+---
+
+## Step 1
+
+El usuario entra a la landing page.
+
+---
+
+## Step 2
+
+Hace clic en “Comenzar”.
+
+---
+
+## Step 3
+
+Llena el formulario.
+
+---
+
+## Step 4
+
+La app consume APIs externas para:
+
+* país
+* clima
+* moneda
+
+---
+
+## Step 5
+
+La app envía los datos relevantes a **tu propio Web Service**.
+
+---
+
+## Step 6
+
+Tu Web Service devuelve:
+
+* perfil
+* consejos
+* resumen
+
+---
+
+## Step 7
+
+La app muestra los resultados.
+
+---
+
+# 14) 🚨 Constraints
+
+Estas son tus restricciones reales, no las fantasías de un backlog infinito.
+
+---
+
+## Time Constraint:
+
+**1 semana**
+
+---
+
+## Scope Constraint:
+
+No debes implementar:
+
+* login
+* autenticación JWT
+* roles
+* panel admin
+* pagos
+* notificaciones
+* microservicios
+* Docker (a menos que ya lo domines)
+* despliegue cloud complejo
+
+Si intentas meter todo eso, te vas a autodestruir con elegancia.
+
+---
+
+# 15) ❌ Common Failure Cases
+
+Te los enumero para que no caigas como un héroe trágico de primer sprint.
+
+---
+
+## Failure #1:
+
+Consumir la API desde todos lados sin orden.
+
+### Solución:
+
+Centraliza las llamadas externas en:
+
+* `api.js` (frontend)
+  o
+* servicios del backend
+
+---
+
+## Failure #2:
+
+No manejar errores.
+
+### Debes contemplar:
+
+* país no encontrado
+* clima no disponible
+* API externa caída
+* presupuesto vacío
+* edad inválida
+
+---
+
+## Failure #3:
+
+Hacer solo un formulario y guardar en BD.
+
+Eso **no cumple bien** el espíritu de la tarea.
+
+---
+
+## Failure #4:
+
+Querer hacer UI compleja antes de tener lógica.
+
+Error clásico del desarrollador moderno:
+
+> “mira qué lindo mi botón mientras nada funciona”.
+
+---
+
+# 16) 🧪 Edge Cases You Must Handle
+
+Tu proyecto se ve más serio si piensas en casos borde. Sí, incluso en universidad. Qué concepto salvaje.
+
+---
+
+## Edge Case 1:
+
+El usuario no pone presupuesto.
+
+### Esperado:
+
+Mostrar mensaje de validación.
+
+---
+
+## Edge Case 2:
+
+El país no existe o está mal escrito.
+
+### Esperado:
+
+Mostrar mensaje:
+
+> “No se pudo obtener información del país seleccionado.”
+
+---
+
+## Edge Case 3:
+
+La API del clima falla.
+
+### Esperado:
+
+Mostrar datos del país igual, pero decir:
+
+> “No se pudo obtener el clima en este momento.”
+
+---
+
+## Edge Case 4:
+
+La conversión de moneda no está disponible.
+
+### Esperado:
+
+No romper la app.
+Solo omitir esa sección o mostrar aviso.
+
+---
+
+# 17) 🏆 MVP Definition (Tu versión mínima viable)
+
+Esto es lo **mínimo que debe estar terminado** para que el proyecto tenga sentido.
+
+---
+
+## MVP Checklist
+
+* [ ] Landing page
+* [ ] Formulario funcional
+* [ ] Consumo de REST Countries
+* [ ] Consumo de OpenWeather
+* [ ] Endpoint propio `/api/travel/analyze`
+* [ ] Mostrar resultados en pantalla
+* [ ] Validaciones básicas
+* [ ] Capturas para el PDF
+
+### Si esto funciona:
+
+**ya tienes proyecto**.
+
+---
+
+# 18) 🌟 Nice-to-Have Features (solo si te sobra tiempo)
+
+No antes. No por ansiedad. No por ego.
+
+* [ ] Conversión de moneda
+* [ ] Mapa con Leaflet
+* [ ] Guardar historial
+* [ ] Recomendaciones de lugares cercanos
+* [ ] Swagger bonito
+* [ ] Diseño responsive más pulido
+
+---
+
+# 19) 📄 Deliverables
+
+Tu entrega final debe incluir:
+
+---
+
+## 1. Aplicación Web funcional
+
+Frontend + backend integrados
+
+---
+
+## 2. Web Service propio
+
+Demostrable con:
+
+* Swagger
+* Postman
+* o desde la misma app
+
+---
+
+## 3. Evidencia del consumo de APIs externas
+
+Con capturas o explicación técnica
+
+---
+
+## 4. PDF
+
+Con:
+
+* introducción
+* objetivos
+* tecnologías
+* explicación del consumo del WS
+* explicación del servicio producido
+* capturas
+* conclusiones
+
+---
+
+# 20) 🧭 Suggested Development Order (The Correct Way)
+
+Esto es **lo que haría un ingeniero sensato** y no una persona poseída por tutoriales de YouTube.
+
+---
+
+# FASE 1: Foundation
+
+## Objetivo:
+
+Tener el esqueleto del proyecto.
+
+### Tasks:
+
+* [ ] Crear estructura de carpetas
+* [ ] Crear landing page
+* [ ] Crear formulario HTML
+* [ ] Preparar backend base
+
+---
+
+# FASE 2: External APIs
+
+## Objetivo:
+
+Consumir y mostrar datos externos.
+
+### Tasks:
+
+* [ ] Integrar REST Countries
+* [ ] Integrar OpenWeather
+* [ ] Mostrar resultados básicos
+
+---
+
+# FASE 3: Your Own Web Service
+
+## Objetivo:
+
+Crear la lógica que “vale nota”.
+
+### Tasks:
+
+* [ ] Diseñar modelo `TravelRequest`
+* [ ] Diseñar respuesta `TravelAnalysisResponse`
+* [ ] Crear endpoint `/api/travel/analyze`
+* [ ] Implementar reglas de negocio
+
+---
+
+# FASE 4: Integration
+
+## Objetivo:
+
+Conectar frontend ↔ backend ↔ APIs externas
+
+### Tasks:
+
+* [ ] Recoger datos del formulario
+* [ ] Consultar APIs externas
+* [ ] Enviar datos al backend
+* [ ] Mostrar resultados finales
+
+---
+
+# FASE 5: Polish + PDF
+
+## Objetivo:
+
+Que parezca terminado y defendible.
+
+### Tasks:
+
+* [ ] Mejorar UI
+* [ ] Tomar capturas
+* [ ] Probar casos borde
+* [ ] Redactar PDF
+
+---
+
+# 21) 🏁 Final Challenge
+
+## Build a web application that:
+
+* consumes external APIs,
+* produces a custom REST API,
+* applies business logic,
+* and presents useful travel recommendations to the user.
+
+### Success Condition:
+
+El usuario puede llenar un formulario y recibir una respuesta útil, personalizada y técnicamente justificable.
+
+---
+
+# 22) 🔥 Mi veredicto de senior engineer
+
+Si haces este proyecto bien, **cumples la tarea y además practicas algo real**:
+
+* integración de APIs
+* diseño de endpoints
+* lógica de negocio
+* separación frontend/backend
+* validaciones
+* consumo y producción de servicios
+
+Eso ya está mucho más cerca de **ingeniería de software real** que “guardar nombre y apellido en una tabla `usuarios` y rezar”.
+
+---
+
+## Siguiente paso correcto:
+
+No tocar código todavía como mono caffeinado.
+
+Primero hay que definir **la especificación técnica real del proyecto**, o sea:
+
+* qué stack usarás exactamente
+* qué pantallas tendrá
+* qué campos exactos tendrá el formulario
+* qué endpoints exactos harás
+* qué respuesta devolverá cada uno
+* qué se hará en frontend y qué en backend
+
+Eso sería el equivalente a pasar de **“enunciado de LeetCode”** a **“solution design”**.
+
+Y eso, tristemente, es donde empieza la ingeniería de verdad.
+
+Si quieres, el próximo paso te lo doy como:
+
+# **“SYSTEM DESIGN INTERVIEW VERSION”**
+
+del proyecto, o sea:
+
+* arquitectura
+* flujo de datos
+* responsabilidades por capa
+* contrato de APIs
+* modelo de datos
+* y orden exacto de implementación.
