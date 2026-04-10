@@ -75,22 +75,27 @@ document.addEventListener('DOMContentLoaded', (e) => {
   // Cargar países
   cargarPaises($selectPaisDeOrigen)
   cargarPaises($selectPaisDeDestino)
-  
+
   // Obtener referencias a elementos del formulario
   const $inputAge = document.getElementById('form__input--age')
   const $inputPresupuesto = document.getElementById('form__input--presupuesto')
   const $selectTravelType = document.getElementById('form__select--travelType')
   const $inputTravelDate = document.getElementById('form__input--travelDate')
-  const $selectNearbyServices = document.getElementById('form__select--nearbyServices')
+  const $selectNearbyServices = document.getElementById(
+    'form__select--nearbyServices',
+  )
   const $inputLat = document.getElementById('lat')
   const $inputLng = document.getElementById('lng')
-  
+
   console.log('Age element:', $inputAge ? 'found' : 'NOT FOUND')
   console.log('Presupuesto element:', $inputPresupuesto ? 'found' : 'NOT FOUND')
   console.log('Travel Type element:', $selectTravelType ? 'found' : 'NOT FOUND')
   console.log('Travel Date element:', $inputTravelDate ? 'found' : 'NOT FOUND')
-  console.log('Nearby Services element:', $selectNearbyServices ? 'found' : 'NOT FOUND')
-  
+  console.log(
+    'Nearby Services element:',
+    $selectNearbyServices ? 'found' : 'NOT FOUND',
+  )
+
   // Event listeners específicos para cada campo
   if ($inputAge) {
     $inputAge.addEventListener('input', (e) => {
@@ -99,15 +104,18 @@ document.addEventListener('DOMContentLoaded', (e) => {
       console.log('Age updated:', formState.age)
     })
   }
-  
+
   if ($inputPresupuesto) {
     $inputPresupuesto.addEventListener('input', (e) => {
       console.log('>>> Presupuesto input event fired, value:', e.target.value)
-      setFormState({ ...formState, presupuesto: parseInt(e.target.value, 10) || 0 })
+      setFormState({
+        ...formState,
+        presupuesto: parseInt(e.target.value, 10) || 0,
+      })
       console.log('Presupuesto updated:', formState.presupuesto)
     })
   }
-  
+
   if ($selectTravelType) {
     $selectTravelType.addEventListener('change', (e) => {
       console.log('>>> Travel Type change event fired, value:', e.target.value)
@@ -115,7 +123,7 @@ document.addEventListener('DOMContentLoaded', (e) => {
       console.log('Travel type updated:', formState.tipoDeViaje)
     })
   }
-  
+
   if ($inputTravelDate) {
     $inputTravelDate.addEventListener('input', (e) => {
       console.log('>>> Travel Date input event fired, value:', e.target.value)
@@ -123,17 +131,20 @@ document.addEventListener('DOMContentLoaded', (e) => {
       console.log('Travel date updated:', formState.fechaDeViaje)
     })
   }
-  
+
   if ($selectNearbyServices) {
     $selectNearbyServices.addEventListener('change', (e) => {
-      console.log('>>> Nearby Services change event fired, value:', e.target.value)
+      console.log(
+        '>>> Nearby Services change event fired, value:',
+        e.target.value,
+      )
       setFormState({ ...formState, serviciosCercanos: e.target.value })
       console.log('Nearby services updated:', formState.serviciosCercanos)
     })
   }
-  
+
   console.log('=== All listeners initialized successfully ===')
-  
+
   // Monitorear cambios en la ubicación del mapa
   setInterval(() => {
     if ($inputLat && $inputLng && $inputLat.value && $inputLng.value) {
@@ -146,20 +157,20 @@ document.addEventListener('DOMContentLoaded', (e) => {
   }, 500)
 })
 
-$form.addEventListener('submit', (e) => {
+$form.addEventListener('submit', async (e) => {
   console.log('Submit event fired!')
   e.preventDefault()
-  
+
   // Validar que todos los campos requeridos estén llenos
   const allInputs = Array.from($form.elements)
-  const requiredFields = allInputs.filter(el => el.required)
-  
+  const requiredFields = allInputs.filter((el) => el.required)
+
   console.log('Total required fields:', requiredFields.length)
-  
+
   let allFieldsValid = true
   const emptyFields = []
-  
-  requiredFields.forEach(field => {
+
+  requiredFields.forEach((field) => {
     const fieldName = field.id || field.name || 'unknown'
     console.log(`Checking ${fieldName}: "${field.value}"`)
     if (!field.value || field.value.trim() === '') {
@@ -171,22 +182,23 @@ $form.addEventListener('submit', (e) => {
       field.classList.remove('error')
     }
   })
-  
+
   // Validar nombre y apellido específicamente
   console.log('Name valid:', validationState.name.isValid)
   console.log('Lastname valid:', validationState.lastname.isValid)
-  
+
   if (!validationState.name.isValid || !validationState.lastname.isValid) {
     allFieldsValid = false
     if (!validationState.name.isValid) emptyFields.push('Nombre (validación)')
-    if (!validationState.lastname.isValid) emptyFields.push('Apellido (validación)')
+    if (!validationState.lastname.isValid)
+      emptyFields.push('Apellido (validación)')
   }
-  
+
   console.log('All fields valid:', allFieldsValid)
   console.log('Empty fields:', emptyFields)
-  
+
   if (allFieldsValid) {
-    console.log('Form is valid! Preparing to redirect...')
+    /*     console.log('Form is valid! Preparing to redirect...')
     // Guardar formState en localStorage
     const dataToSave = {
       formState,
@@ -197,7 +209,64 @@ $form.addEventListener('submit', (e) => {
     
     console.log('Data saved to localStorage. Redirecting now...')
     // Redirigir a results.html
-    window.location.href = '/views/results.html'
+    window.location.href = '/views/results.html' */
+
+    if (allFieldsValid) {
+      // 1. Mostrar estado de carga (opcional pero recomendado)
+      const btnSubmit = $form.querySelector('button[type="submit"]')
+      const textoOriginal = btnSubmit.textContent
+      btnSubmit.textContent = 'Analizando viaje...'
+      btnSubmit.disabled = true
+
+      try {
+        // 2. Enviar datos al backend propio
+        const response = await fetch('/api/travel/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre: formState.name,
+            edad: formState.age,
+            paisOrigen: formState.paisDeOrigen,
+            paisDestino: formState.paisDeDestino,
+            presupuesto: formState.presupuesto,
+            tipoViaje: formState.tipoDeViaje,
+            ciudadDestino: formState.ciudadDeDestino,
+          }),
+        })
+
+        if (!response.ok) throw new Error('Error en el servidor')
+
+        const analisisResult = await response.json()
+
+        const $lat = document.getElementById('lat')
+        const $lng = document.getElementById('lng')
+        const lat = parseFloat($lat?.value)
+        const lng = parseFloat($lng?.value)
+        const inputPayload = {
+          ...formState,
+          ...(Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : {}),
+        }
+
+        // 3. Guardar resultado + input (incl. coordenadas del mapa para Overpass en results)
+        sessionStorage.setItem(
+          'travelAnalysis',
+          JSON.stringify({
+            input: inputPayload,
+            output: analisisResult,
+          }),
+        )
+        
+        // 4. Redirigir
+        window.location.href = '/views/results.html'
+      } catch (error) {
+        console.log(formState)
+        console.error('Error:', error)
+        alert('Hubo un problema al procesar tu viaje. Intenta nuevamente.')
+      } finally {
+        btnSubmit.textContent = textoOriginal
+        btnSubmit.disabled = false
+      }
+    }
   } else {
     console.log('Form validation failed')
     const fieldList = emptyFields.join('\n- ')
@@ -296,7 +365,7 @@ document.addEventListener('change', (e) => {
     const homeCountry = apiReuse.countries.filter(
       (country) => country.iso2 === countryCode,
     )
-    setFormObjectState({ ...formObjectState, paisDeOrigen: homeCountry[0] }) 
+    setFormObjectState({ ...formObjectState, paisDeOrigen: homeCountry[0] })
   }
   if (id === 'form__select--destinationCountry') {
     const $selectedOpt = e.target.options[e.target.selectedIndex]
@@ -306,7 +375,7 @@ document.addEventListener('change', (e) => {
     setFormState({ ...formState, paisDeDestino: $selectedOpt.value })
 
     const destinationCountry = apiReuse.countries.filter(
-      (country) => country.iso2 === countryCode
+      (country) => country.iso2 === countryCode,
     )
     setFormObjectState({
       ...formObjectState,
@@ -320,7 +389,7 @@ document.addEventListener('change', (e) => {
     cargarCiudades($selectCiudadDeDestino, countryCode, stateCode)
     setFormState({ ...formState, estadoDeDestino: $selectedOpt.value })
     const destinationState = apiReuse.states.filter(
-      (state) => state.iso2 === stateCode
+      (state) => state.iso2 === stateCode,
     )
     setFormObjectState({
       ...formObjectState,
@@ -332,7 +401,7 @@ document.addEventListener('change', (e) => {
     setFormState({ ...formState, ciudadDeDestino: $selectedOpt.value })
 
     const destinationCity = apiReuse.cities.find(
-      (city) => city.name === $selectedOpt.value
+      (city) => city.name === $selectedOpt.value,
     )
     setFormObjectState({
       ...formObjectState,
@@ -344,15 +413,27 @@ document.addEventListener('change', (e) => {
     const lngState = parseFloat(destinationState.longitude)
 
     const latCity = destinationCity ? parseFloat(destinationCity.latitude) : NaN
-    const lngCity = destinationCity ? parseFloat(destinationCity.longitude) : NaN
+    const lngCity = destinationCity
+      ? parseFloat(destinationCity.longitude)
+      : NaN
 
     // Redirige el mapa. Prioriza estado/provincia. Si no tiene coordenadas, usa ciudad si dispone.
-    if (!Number.isNaN(latState) && !Number.isNaN(lngState) && window.travelSmartMap) {
+    if (
+      !Number.isNaN(latState) &&
+      !Number.isNaN(lngState) &&
+      window.travelSmartMap
+    ) {
       window.travelSmartMap.centrarEn(latState, lngState, 10)
-    } else if (!Number.isNaN(latCity) && !Number.isNaN(lngCity) && window.travelSmartMap) {
+    } else if (
+      !Number.isNaN(latCity) &&
+      !Number.isNaN(lngCity) &&
+      window.travelSmartMap
+    ) {
       window.travelSmartMap.centrarEn(latCity, lngCity, 12)
     } else {
-      console.warn('No hay coordenadas de estado/ciudad disponibles para centrar el mapa')
+      console.warn(
+        'No hay coordenadas de estado/ciudad disponibles para centrar el mapa',
+      )
     }
   }
 

@@ -41,7 +41,6 @@ body {
   min-height: 100vh;
   /* padding: 1rem; */
   /* overflow: hidden; */
-  border: 1px solir crimson;
   position: relative;
 }
 
@@ -66,8 +65,8 @@ body {
 
 .logo {
   display: flex;
-  justify-content: baseline;
-  align-items: center;
+  justify-content: flex-start;
+  align-items: baseline;
   /* margin-bottom: -1rem; */
   /* border: 1px solid black; */
 }
@@ -195,7 +194,7 @@ span.menu:hover {
 }
 .nav-items--mobile li {
   display: flex;
-  justify-content: baseline;
+  justify-content: flex-start;
   align-items: center;
   padding: 0.5rem 1rem;
   gap: 0.5rem;
