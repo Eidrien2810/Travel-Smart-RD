@@ -1,4 +1,4 @@
-/** Open-Meteo (sin API key): códigos WMO → texto en español */
+/* Open-Meteo*/
 function descripcionClimaWmo(code) {
     const c = Number(code);
     if (c === 0 || c === 1) return 'Despejado o casi despejado';
@@ -44,7 +44,7 @@ async function climaPorCiudad(ciudad, paisDestino) {
     };
 }
 
-/** Conversión vía backend (Frankfurter no expone CORS fiable al navegador; www redirige con 301). */
+
 async function convertirMoneda(cantidad, monedaOrigen, monedaDestino) {
     const from = String(monedaOrigen || 'USD').toUpperCase();
     const to = String(monedaDestino || 'USD').toUpperCase();
